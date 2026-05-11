@@ -1,0 +1,79 @@
+Resume Materi: Mengurai Generics
+Generics adalah fitur yang memungkinkan kita menulis kode yang fleksibel tanpa mengorbankan keamanan tipe data (type safety). Daripada menggunakan dynamic, Generics memastikan kesalahan tipe data terdeteksi saat coding, bukan saat aplikasi dijalankan.
+
+Type Safety: Mencegah bug akibat salah memasukkan tipe data.
+
+Reusability: Satu class atau fungsi bisa digunakan untuk berbagai tipe data (int, String, User, dll).
+
+Placeholder <T>: Digunakan sebagai simbol sementara untuk tipe data yang akan ditentukan kemudian.
+
+Constraints (extends): Membatasi tipe data agar hanya tipe tertentu (misal: hanya angka) yang boleh digunakan.
+
+Kode Dart (Siap Submit)
+Salin kode berikut untuk diunggah ke GitHub Gist atau dijalankan di DartPad:
+
+Dart
+// ==========================================
+// Materi: Mengurai Generics dalam Dart
+// Nama: Hazel Iqbal Izdihar Khotomi
+// NIM: 25141011P
+// ==========================================
+
+void main() {
+  print("--- 1. Penggunaan Class Generic Sederhana ---");
+  // Box yang dikhususkan hanya untuk String
+  var boxPesan = Box<String>("Belajar Generics Seru!");
+  print("Isi Box: ${boxPesan.isi}");
+
+  print("\n--- 2. Penggunaan Multi-parameter (Key-Value) ---");
+  // Pair dengan tipe data berbeda (String dan int)
+  var profilUser = Pair<String, int>("Hazel", 20);
+  print("User: ${profilUser.key}, Umur: ${profilUser.value}");
+
+  print("\n--- 3. Generic Constraints (Membatasi Tipe) ---");
+  // Hanya bisa menerima tipe angka (int/double) karena 'extends num'
+  var hitung = Kalkulator<double>(85.5);
+  hitung.cekAngka();
+
+  print("\n--- 4. Studi Kasus: Simple Data Cache ---");
+  var cachePesan = SimpleCache<String>();
+  cachePesan.simpan("last_msg", "Halo, apa kabar?");
+  print("Data dari Cache: ${cachePesan.ambil("last_msg")}");
+}
+
+// 1. Class Generic Dasar
+class Box<T> {
+  T isi;
+  Box(this.isi);
+}
+
+// 2. Class dengan Dua Parameter Berbeda
+class Pair<K, V> {
+  K key;
+  V value;
+  Pair(this.key, this.value);
+}
+
+// 3. Membatasi Tipe Data (Constraints)
+class Kalkulator<T extends num> {
+  T angka;
+  Kalkulator(this.angka);
+
+  void cekAngka() {
+    print("Angka $angka valid sebagai tipe numerik.");
+  }
+}
+
+// 4. Implementasi Cache Reusable
+class SimpleCache<T> {
+  final Map<String, T> _data = {};
+
+  void simpan(String kunci, T nilai) {
+    _data[kunci] = nilai;
+    print("Data dengan kunci '$kunci' berhasil disimpan.");
+  }
+
+  T? ambil(String kunci) {
+    return _data[kunci];
+  }
+}
